@@ -1,5 +1,5 @@
-﻿using GameShelfMini.Data.Entities;
-using GameShelfMini.Data.Enums;
+﻿using GameShelfMini.Data.Enums;
+using GameShelfMini.Services.DTOs.Games;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ namespace GameShelfMini.Services.Contracts
 {
     public interface IGameService
     {
-        Task<List<Game>> GetAll();
+        Task<List<GamesIndexDto>> GetAll();
         Task Create(string title, string developer, Platform platform, Genre genre, int releaseYear);
     }
 }

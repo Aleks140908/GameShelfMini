@@ -2,6 +2,7 @@
 using GameShelfMini.Data.Entities;
 using GameShelfMini.Data.Enums;
 using GameShelfMini.Services.Contracts;
+using GameShelfMini.Services.DTOs.Games;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -48,12 +49,21 @@ namespace GameShelfMini.Services
             await db.SaveChangesAsync();
         }
 
-        public Task<List<Game>> GetAll()
+        public Task<List<GamesIndexDto>> GetAll()
         {
             return db.Games
-                .Include(g => g.GameDevelopers)
-                    .ThenInclude(gd => gd.Developer)
                 .OrderBy(g => g.Title)
+                .Select(g => new GamesIndexDto
+                {
+                    GameId = g.GameId,
+                    Title = g.Title,
+                    DeveloperNames = g.GameDevelopers
+                        .Select(gd => gd.Developer.Name)
+                        .ToList(),
+                    Platform = g.Platform,
+                    Genre = g.Genre,
+                    ReleaseYear = g.ReleaseYear
+                })
                 .ToListAsync();
         }
     }

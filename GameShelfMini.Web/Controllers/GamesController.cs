@@ -1,6 +1,7 @@
 ﻿using GameShelfMini.Data.Enums;
 using GameShelfMini.Services;
 using GameShelfMini.Services.Contracts;
+using GameShelfMini.Web.Models.Games;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameShelfMini.Web.Controllers
@@ -14,8 +15,12 @@ namespace GameShelfMini.Web.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            var games = await gameService.GetAll();
-            return View(games);
+            var vm = new GamesIndexViewModel
+            {
+                Games = await gameService.GetAll()
+            };
+
+            return View(vm);
         }
 
         public IActionResult Create()

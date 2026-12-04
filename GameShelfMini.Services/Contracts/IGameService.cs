@@ -11,6 +11,8 @@ namespace GameShelfMini.Services.Contracts
     public interface IGameService
     {
         Task<List<GamesIndexDto>> GetAll();
-        Task Create(string title, string developer, Platform platform, Genre genre, int releaseYear);
+        Task Create(GamesCreateDto gameDto);
+
+        Task<bool> ExistsByTitleAndPlatform(string title, Platform platform);
     }
 }

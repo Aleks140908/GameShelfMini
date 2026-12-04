@@ -1,44 +1,50 @@
 ﻿@using GameShelfMini.Data.Enums
+@model GamesCreateViewModel
 @{
     ViewData["Title"] = "Нова игра";
 }
 
 <h1>Добавяне на игра</h1>
 
-@if (ViewData["Error"] is string error)
-{
-    <div class="alert alert-danger">@error</div>
-}
+<form asp-controller="Games" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-<form asp-action="Create" method="post">
     <div class="mb-3">
-        <label for="title" class="form-label">Заглавие</label>
-        <input id="title" name="title" class="form-control" maxlength="200" required />
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label for="developer" class="form-label">Разработчик</label>
-        <input id="developer" name="developer" class="form-control" maxlength="100" required />
+        <label asp-for="DeveloperName" class="form-label"></label>
+        <input asp-for="DeveloperName" class="form-control" />
+        <span asp-validation-for="DeveloperName" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label for="platform" class="form-label">Платформа</label>
-        <select id="platform" name="platform" class="form-select"
+        <label asp-for="Platform" class="form-label"></label>
+        <select asp-for="Platform" class="form-select"
                 asp-items="Html.GetEnumSelectList<Platform>()"></select>
+        <span asp-validation-for="Platform" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label for="genre" class="form-label">Жанр</label>
-        <select id="genre" name="genre" class="form-select"
+        <label asp-for="Genre" class="form-label"></label>
+        <select asp-for="Genre" class="form-select"
                 asp-items="Html.GetEnumSelectList<Genre>()"></select>
+        <span asp-validation-for="Genre" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label for="releaseYear" class="form-label">Година на излизане</label>
-        <input id="releaseYear" name="releaseYear" type="number"
-               class="form-control" min="1970" max="2100" value="2026" required />
+        <label asp-for="ReleaseYear" class="form-label"></label>
+        <input asp-for="ReleaseYear" class="form-control" />
+        <span asp-validation-for="ReleaseYear" class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-primary">Запази</button>
     <a asp-action="Index" class="btn btn-secondary">Назад</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

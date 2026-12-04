@@ -20,24 +20,26 @@ namespace GameShelfMini.Services
         {
             db = context;
         }
-        public async Task Create(string title, string developer, Platform platform, Genre genre, int releaseYear)
+        public async Task Create(GamesCreateDto gameDto)
         {
-            var dev = await db.Developers.FirstOrDefaultAsync(d => d.Name == developer);
+            var developerName = gameDto.DeveloperName.Trim();
+
+            var dev = await db.Developers.FirstOrDefaultAsync(d => d.Name == developerName);
 
             if (dev is null)
             {
-                dev = new Developer{DeveloperId = Guid.NewGuid(), Name = developer};
+                dev = new Developer { DeveloperId = Guid.NewGuid(), Name = developerName };
                 db.Developers.Add(dev);
             }
 
             var game = new Game
             {
                 GameId = Guid.NewGuid(),
-                Title = title,
+                Title = gameDto.Title.Trim(),
                 DeveloperId = dev.DeveloperId,
-                Platform = platform,
-                Genre = genre,
-                ReleaseYear = releaseYear
+                Platform = gameDto.Platform,
+                Genre = gameDto.Genre,
+                ReleaseYear = gameDto.ReleaseYear
             };
             game.GameDevelopers.Add(new GameDeveloper
             {
@@ -45,8 +47,15 @@ namespace GameShelfMini.Services
                 Developer = dev
             });
 
-                db.Games.Add(game);
+            db.Games.Add(game);
             await db.SaveChangesAsync();
+        }
+
+        public Task<bool> ExistsByTitleAndPlatform(string title, Platform platform)
+        {
+            var normalizedTitle = title.Trim();
+
+            return db.Games.AnyAsync(g => g.Title == normalizedTitle && g.Platform == platform);
         }
 
         public Task<List<GamesIndexDto>> GetAll()

@@ -1,5 +1,5 @@
-﻿using GameShelfMini.Data.Enums;
-using GameShelfMini.Services;
+﻿using AutoMapper;
+using GameShelfMini.Services.DTOs.Games;
 using GameShelfMini.Services.Contracts;
 using GameShelfMini.Web.Models.Games;
 using Microsoft.AspNetCore.Mvc;
@@ -9,9 +9,12 @@ namespace GameShelfMini.Web.Controllers
     public class GamesController : Controller
     {
         private readonly IGameService gameService;
-        public GamesController(IGameService gameService)
+        private readonly IMapper mapper;
+
+        public GamesController(IGameService gameService, IMapper mapper)
         {
             this.gameService = gameService;
+            this.mapper = mapper;
         }
         public async Task<IActionResult> Index()
         {
@@ -25,20 +28,29 @@ namespace GameShelfMini.Web.Controllers
 
         public IActionResult Create()
         {
-            return View();
+            var vm = new GamesCreateViewModel();
+            return View(vm);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(
-            string title, string developer, Platform platform, Genre genre, int releaseYear)
+        public async Task<IActionResult> Create(GamesCreateViewModel model)
         {
-            if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(developer))
+            if (!ModelState.IsValid)
             {
-                ViewData["Error"] = "Заглавието и разработчикът са задължителни.";
-                return View();
+                return View(model);
             }
 
-            await gameService.Create(title.Trim(), developer.Trim(), platform, genre, releaseYear);
+            if (await gameService.ExistsByTitleAndPlatform(model.Title, model.Platform))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Игра с това заглавие за тази платформа вече съществува.");
+                return View(model);
+            }
+
+            var gameDto = mapper.Map<GamesCreateDto>(model);
+
+            await gameService.Create(gameDto);
 
             return RedirectToAction(nameof(Index));
         }

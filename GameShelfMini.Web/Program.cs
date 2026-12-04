@@ -1,6 +1,7 @@
 using GameShelfMini.Data;
 using GameShelfMini.Services;
 using GameShelfMini.Services.Contracts;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameShelfMini.Web
@@ -11,7 +12,12 @@ namespace GameShelfMini.Web
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+
+            builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
             builder.Services.AddDbContext<GameDbContext>(options =>
                 options.UseSqlServer(

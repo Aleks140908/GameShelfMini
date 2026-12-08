@@ -10,6 +10,14 @@ namespace GameShelfMini.Web.Mappings
         {
             CreateMap<GamesCreateViewModel, GamesCreateDto>()
                 .ReverseMap();
+
+            CreateMap<GamesCreateViewModel, GamesCreateDto>()
+               .ReverseMap();
+
+            CreateMap<GamesEditViewModel, GamesEditDto>()
+                .ReverseMap();
+
+            CreateMap<GamesDeleteDto, GamesDeleteViewModel>();
         }
     }
 }

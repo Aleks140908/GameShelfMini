@@ -1,0 +1,52 @@
+﻿@using GameShelfMini.Data.Enums
+@model GamesEditViewModel
+@{
+    ViewData["Title"] = "Редакция на игра";
+}
+
+<h1>Редакция на игра</h1>
+
+<form asp-controller="Games" asp-action="Edit" asp-route-id="@Model.GameId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="GameId" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DeveloperName" class="form-label"></label>
+        <input asp-for="DeveloperName" class="form-control" />
+        <span asp-validation-for="DeveloperName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Platform" class="form-label"></label>
+        <select asp-for="Platform" class="form-select"
+                asp-items="Html.GetEnumSelectList<Platform>()"></select>
+        <span asp-validation-for="Platform" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Genre" class="form-label"></label>
+        <select asp-for="Genre" class="form-select"
+                asp-items="Html.GetEnumSelectList<Genre>()"></select>
+        <span asp-validation-for="Genre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ReleaseYear" class="form-label"></label>
+        <input asp-for="ReleaseYear" class="form-control" />
+        <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Запази</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

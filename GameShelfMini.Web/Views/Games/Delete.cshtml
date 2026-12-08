@@ -1,0 +1,32 @@
+﻿@model GamesDeleteViewModel
+@{
+    ViewData["Title"] = "Изтриване на игра";
+}
+
+<h1>Изтриване на игра</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<p>Сигурни ли сте, че искате да изтриете тази игра?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Заглавие</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">Разработчици</dt>
+    <dd class="col-sm-9">@string.Join(", ", Model.DeveloperNames)</dd>
+
+    <dt class="col-sm-3">Платформа</dt>
+    <dd class="col-sm-9">@Model.Platform</dd>
+
+    <dt class="col-sm-3">Жанр</dt>
+    <dd class="col-sm-9">@Model.Genre</dd>
+
+    <dt class="col-sm-3">Година</dt>
+    <dd class="col-sm-9">@Model.ReleaseYear</dd>
+</dl>
+
+<form asp-controller="Games" asp-action="Delete" asp-route-id="@Model.GameId" method="post">
+    <button type="submit" class="btn btn-danger">Изтрий</button>
+    <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+</form>
